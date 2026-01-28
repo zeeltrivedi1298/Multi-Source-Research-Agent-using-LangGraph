@@ -21,44 +21,7 @@ An intelligent research agent that searches multiple sources (Google, Bing, and 
 - [Dependencies](#dependencies)
 - [Customization](#customization)
 
-## 🏗️ Architecture
 
-### System Architecture Diagram
-
-```mermaid
-graph TB
-    User[👤 User Query] --> Agent[Research Agent]
-    
-    Agent --> LangGraph[🔄 LangGraph Workflow Engine]
-    
-    LangGraph --> GoogleAPI[🔍 Google Search API]
-    LangGraph --> BingAPI[🔍 Bing Search API]
-    LangGraph --> RedditAPI[💬 Reddit Search API]
-    
-    GoogleAPI --> BrightData[🌐 BrightData API]
-    BingAPI --> BrightData
-    RedditAPI --> BrightData
-    
-    LangGraph --> NIM[🤖 NVIDIA NIM API]
-    NIM --> LLM[🧠 Llama 3.1 LLM]
-    
-    LLM --> Analysis[📝 AI Analysis Engine]
-    Analysis --> Synthesis[✨ Final Synthesis]
-    Synthesis --> User
-    
-    style Agent fill:#4A90E2,color:#fff
-    style LangGraph fill:#FF6B6B,color:#fff
-    style NIM fill:#00D4AA,color:#fff
-    style BrightData fill:#FFA500,color:#fff
-    style Synthesis fill:#9B59B6,color:#fff
-```
-
-### Component Overview
-
-- **LangGraph**: Orchestrates the entire workflow using state-based graph architecture
-- **BrightData API**: Handles web scraping for Google, Bing, and Reddit searches
-- **NVIDIA NIM**: Provides LLM capabilities via OpenAI-compatible API
-- **State Management**: Passes data between workflow nodes efficiently
 
 ## 🔄 Workflow
 
@@ -116,47 +79,6 @@ graph TD
 - Identifies common themes and conflicting information
 - Presents balanced view from multiple perspectives
 
-### Data Flow Diagram
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant Agent
-    participant LangGraph
-    participant BrightData
-    participant NIM
-    
-    User->>Agent: Ask Question
-    Agent->>LangGraph: Initialize State
-    
-    par Parallel Searches
-        LangGraph->>BrightData: Google Search
-        LangGraph->>BrightData: Bing Search
-        LangGraph->>BrightData: Reddit Search
-    end
-    
-    BrightData-->>LangGraph: Search Results
-    
-    LangGraph->>NIM: Analyze Reddit Posts
-    NIM-->>LangGraph: Selected URLs
-    
-    LangGraph->>BrightData: Retrieve Reddit Data
-    BrightData-->>LangGraph: Post Data
-    
-    par Parallel Analysis
-        LangGraph->>NIM: Analyze Google
-        LangGraph->>NIM: Analyze Bing
-        LangGraph->>NIM: Analyze Reddit
-    end
-    
-    NIM-->>LangGraph: Analysis Results
-    
-    LangGraph->>NIM: Synthesize All
-    NIM-->>LangGraph: Final Answer
-    
-    LangGraph-->>Agent: Complete State
-    Agent-->>User: Display Answer
-```
 
 ## 📦 Installation
 
