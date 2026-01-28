@@ -12,7 +12,6 @@ An intelligent research agent that searches multiple sources (Google, Bing, and 
 
 ## 📋 Table of Contents
 
-- [Architecture](#architecture)
 - [Workflow](#workflow)
 - [Installation](#installation)
 - [Configuration](#configuration)
