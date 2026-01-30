@@ -28,7 +28,7 @@ An intelligent research agent that searches multiple sources (Google, Bing, and 
 
 ```mermaid
 graph TD
-    Start([🚀 START]) --> Google[🔍 Google Search]
+    Start([ START]) --> Google[🔍 Google Search]
     Start --> Bing[🔍 Bing Search]
     Start --> Reddit[💬 Reddit Search]
     
@@ -46,7 +46,7 @@ graph TD
     AnalyzeBing --> Synthesize
     AnalyzeRedditResults --> Synthesize
     
-    Synthesize --> End([✅ END])
+    Synthesize --> End([ END])
     
     style Start fill:#90EE90
     style End fill:#FFB6C1
